@@ -10,3 +10,7 @@ We could take the setup Kapsi is running as a base, and make adjustments to ensu
 
 * What is our best estimate of resource use?
 * Make a specification of the VMs needed. Amounts & spec...
+
+## Other dependencies
+
+- [ ] Check if we can use Kapsi's SMTP for sending outbound password recovery emails

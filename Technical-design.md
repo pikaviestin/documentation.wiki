@@ -13,4 +13,4 @@ We could take the setup Kapsi is running as a base, and make adjustments to ensu
 
 ## Other dependencies
 
-- [ ] Check if we can use Kapsi's SMTP for sending outbound password recovery emails
+- Check if we can use Kapsi's SMTP for sending outbound password recovery emails?

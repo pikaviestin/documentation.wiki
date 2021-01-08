@@ -22,6 +22,8 @@ Another option would be [matrix-docker-ansible-deploy](https://github.com/spanta
   * Single-use tokens could be made available to existing users
   * Also give single-use tokens to anyone who asks?
     * Use [middleman bot](https://github.com/elokapina/middleman) for support account which could be monitored by admins
+    * email for users not using matrix yet
+    * an account request form on the website?
   * Multi-use tokens could be created for events or similar.
 
 ## Other dependencies

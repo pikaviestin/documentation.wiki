@@ -1,20 +1,41 @@
 Write a plan about the technical server design for the service...
 
+Decisions:
+
 * psql on a separate host
 * We can collaboratively use the bridge services running on Kapsi's instance.
-* Make synapse run on multiple hosts from the get-go?
-  * Lots of work. Maybe run synapse on a single vm for now and split it out if/when needed. Basically as hard to do now as it'd be later.
+* Make synapse run on as a worker enabled setup on a single VM at this point. Split out when needed, as it is as hard to do now as it'd be later.
+* Use the same ansible roles used for kapsi.fi, and make adjustments if needed. Eg, dedicated hosts for synapse and postgres. The roles are available [here](https://gitlab.com/uumas/matrix-ansible-public). The repo could be moved to github under matrix-ax. 
+  * Another option would be [matrix-docker-ansible-deploy](https://github.com/spantaleev/matrix-docker-ansible-deploy) which is more widely used but doesn't support workers yet. There's a pr with worker support but it doesn't implement generic worker load balancing as described in the synapse worker docs so it doesn't scale.
 
-We could use the same ansible roles used for kapsi.fi, and make adjustments if needed. Eg, dedicated hosts for synapse and postgres. The roles are available [here](https://gitlab.com/uumas/matrix-ansible-public). The repo could be moved to github under matrix-ax. 
+Open questions:
 
-Another option would be [matrix-docker-ansible-deploy](https://github.com/spantaleev/matrix-docker-ansible-deploy) which is more widely used but doesn't support workers yet. There's a pr with worker support but it doesn't implement generic worker load balancing as described in the synapse worker docs so it doesn't scale as well.
+* Could we also use [matrix-media-repo](https://github.com/turt2live/matrix-media-repo) for shared media storage with kapsi.fi?
+* Check if we can use Kapsi's SMTP for sending outbound password recovery emails?
+  * Maintaining a SMTP server is PITA. Avoid, if humanly possible.
 
-## Resource planning?
+## Resource plan
 
-* What is our best estimate of resource use? Probably similar to kapsi.fi
-* Synapse: 16 cores, 32G ram, 100GB disk?
-  * We could also use [matrix-media-repo](https://github.com/turt2live/matrix-media-repo) for shared media storage with kapsi.fi
-* Postgres: 8 cores, 8G ram, 100GB disk?
+Our best estimate of resource use for intermediate time scale is similar to matrix.kapsi.fi.
+
+### Synapse-VM
+
+16 cores, 32 GB RAM, 100 GB disk space
+
+Services:
+
+* Synapse with workers
+* nginx as a frontend proxy
+* Redis
+
+### Postgres-VM
+
+8 cores, 8 GB RAM, 100 GB disk space
+
+Services:
+
+* PostgreSQL
+
 
 ## Registration/login
 
@@ -28,4 +49,3 @@ Another option would be [matrix-docker-ansible-deploy](https://github.com/spanta
 
 ## Other dependencies
 
-* Check if we can use Kapsi's SMTP for sending outbound password recovery emails

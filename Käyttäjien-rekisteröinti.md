@@ -7,7 +7,8 @@ Tavoite on tarjota automatisoitu rekisteröinti-flow uusille käyttäjille. Yll�
 2. Käyttäjä syöttää oma tiedot
   - Sähköpostiosoite
   - Käyttöehtojen hyväksyntä
-3. Submit form
+
+3. Submit form
 4. ???
 
 ## Avoimet ongelmat?
